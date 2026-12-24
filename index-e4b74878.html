@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e4f5c">
+<meta name="description" content="بنك أسئلة تفاعلي: MCQ بالتصحيح والشرح، وتقدمك محفوظ في حسابك.">
+<title>بنك أسئلة CNS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230e4f5c%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23e9a63c%27/%3E%3C/svg%3E">
+<style>
+/* ===== CNS Quiz — styles ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f4f6f8; --panel:#fff; --panel-2:#fbfcfd; --ink:#101828; --muted:#667085; --line:#e4e8ee;
+  --brand:#0e4f5c; --brand-2:#0a3c46; --brand-ink:#eaf6f7; --accent:#e9a63c; --accent-ink:#2b1c03;
+  --ok:#0f7a55; --ok-bg:#e7f6ef; --bad:#b42318; --bad-bg:#fdeceb; --warn-bg:#fff7e6;
+  --r:16px; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 26px rgba(16,24,40,.06);
+  --font:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,-apple-system,sans-serif;
+  --font-en:"SF Pro Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0c1116; --panel:#141b23; --panel-2:#101720; --ink:#e7edf3; --muted:#94a3b3; --line:#243040;
+  --brand:#177f8f; --brand-2:#0e5b68; --brand-ink:#eaf6f7; --accent:#f0b455; --accent-ink:#2b1c03;
+  --ok:#3ecf8e; --ok-bg:#0f2a20; --bad:#ff7a70; --bad-bg:#2c1614; --warn-bg:#2a2110;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px rgba(0,0,0,.35);
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font);
+  font-size:16px; line-height:1.65; -webkit-text-size-adjust:100%;
+  min-height:100vh;
+}
+a{color:var(--brand);text-decoration:none}
+button{font-family:inherit}
+.en{direction:ltr;text-align:left;font-family:var(--font-en);unicode-bidi:isolate}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--brand);color:var(--brand-ink);
+  box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.topbar-in{max-width:760px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.2px;min-width:0}
+.brand>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw}
+#userBtn{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(233,166,60,.25)}
+.spacer{flex:1}
+.icon-btn{background:rgba(255,255,255,.12);border:0;color:inherit;border-radius:10px;padding:7px 10px;
+  font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.icon-btn:hover{background:rgba(255,255,255,.22)}
+
+/* hero */
+.hero{margin-top:18px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:var(--brand-ink);
+  border-radius:22px;padding:22px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset-inline-start:-40px;top:-60px;width:180px;height:180px;
+  border-radius:50%;background:rgba(233,166,60,.18)}
+.hero h1{margin:0 0 6px;font-size:24px;line-height:1.35}
+.hero p{margin:0;opacity:.9;font-size:14.5px}
+.hero .kpis{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.kpi{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 14px;min-width:88px}
+.kpi b{display:block;font-size:20px;line-height:1.2}
+.kpi span{font-size:12px;opacity:.9}
+
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;
+  box-shadow:var(--shadow);margin-top:14px}
+.card h2{margin:0 0 10px;font-size:16.5px}
+.card h3{margin:18px 0 8px;font-size:15px}
+.muted{color:var(--muted);font-size:13.5px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:999px;
+  padding:8px 13px;font-size:13.5px;cursor:pointer;transition:.15s}
+.chip small{color:var(--muted);font-size:11.5px;margin-inline-start:4px}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.chip[aria-pressed="true"] small{color:rgba(255,255,255,.75)}
+
+/* form */
+label.f{display:block;font-size:13.5px;color:var(--muted);margin:12px 0 6px}
+input[type=text],input[type=password],input[type=number],select,textarea{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);
+  color:var(--ink);font-size:15px;font-family:inherit}
+textarea{min-height:78px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(14,79,92,.35);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:600;cursor:pointer;
+  background:var(--brand);color:#fff;transition:.15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.alt{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.block{width:100%}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:13.5px;color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;transition:width .25s}
+.qtext{font-size:18px;font-weight:600;line-height:1.5;margin:18px 0 4px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:start;background:var(--panel-2);
+  border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;font-size:15.5px;
+  color:var(--ink);transition:.12s;line-height:1.5}
+.opt:hover{border-color:var(--brand)}
+.opt .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--line);color:var(--ink);
+  display:grid;place-items:center;font-size:13px;font-weight:700;font-family:var(--font-en)}
+.opt .t{flex:1}
+.opt.sel{border-color:var(--brand);background:rgba(14,79,92,.06)}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:14.5px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-bg);border:1px solid rgba(15,122,85,.35)}
+.fb.no{background:var(--bad-bg);border:1px solid rgba(180,35,24,.3)}
+.fb b{display:block;margin-bottom:4px}
+.fb .ex{color:var(--ink);opacity:.92}
+.fb .ex .en{display:block}
+.navrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.navrow .btn{flex:1 1 auto}
+
+/* result */
+.ring{display:flex;align-items:center;gap:16px;margin-top:8px}
+.score{font-size:34px;font-weight:800;line-height:1}
+.score small{font-size:14px;font-weight:500;color:var(--muted)}
+.breakdown{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.bdrow{display:flex;align-items:center;gap:10px;font-size:14px}
+.bdrow .nm{flex:0 0 auto;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
+.bdrow .bb{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bdrow .bb>i{display:block;height:100%;background:var(--brand)}
+.bdrow .vv{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px}
+.wrongitem{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;background:var(--panel-2)}
+.wrongitem .qq{font-weight:600;font-size:15px}
+.wrongitem .aa{font-size:13.5px;margin-top:8px}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--line);color:var(--muted)}
+
+/* admin */
+.tabs{display:flex;gap:6px;margin-top:16px;background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:6px;overflow:auto}
+.tab{flex:1;white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:9px 6px;
+  border-radius:10px;font-size:13px;cursor:pointer;font-weight:600}
+.tab[aria-selected="true"]{background:var(--brand);color:#fff}
+.qrow{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:0}
+.qrow .meta{flex:1;min-width:0}
+.qrow .meta .t{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrow .meta .s{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;min-width:0;margin-top:3px}
+.qrow .meta .s .tag{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;margin:0}
+.qrow .meta .s .ans{flex:0 0 auto;font-family:var(--font-en);font-weight:700;font-size:11px;color:var(--muted);
+  border:1px solid var(--line);border-radius:6px;padding:0 5px;line-height:1.6}
+.tag{font-size:11.5px;background:rgba(14,79,92,.1);color:var(--brand);padding:2px 8px;border-radius:99px;margin-inline-end:6px}
+html[data-theme="dark"] .tag{background:rgba(23,127,143,.2);color:#8fd6e2}
+.status{border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:10px;display:none}
+.status.show{display:block}
+.status.ok{background:var(--ok-bg);border:1px solid rgba(15,122,85,.3)}
+.status.no{background:var(--bad-bg);border:1px solid rgba(180,35,24,.3)}
+.status.warn{background:var(--warn-bg);border:1px solid rgba(233,166,60,.5)}
+.banner{background:var(--warn-bg);border:1px solid rgba(233,166,60,.5);border-radius:12px;padding:10px 12px;
+  font-size:13.5px;margin-top:12px}
+.optline{display:flex;gap:8px;align-items:center;margin-top:8px}
+.optline .k{flex:0 0 28px;height:28px;border-radius:8px;background:var(--line);display:grid;place-items:center;
+  font-weight:700;font-size:13px;font-family:var(--font-en)}
+.guide{counter-reset:g}
+.guide ol{padding-inline-start:20px;margin:8px 0}
+.guide li{margin-bottom:12px;font-size:14.5px}
+.guide code{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;direction:ltr;display:inline-block}
+.guide .note{background:var(--warn-bg);border:1px solid rgba(233,166,60,.5);border-radius:12px;padding:10px 12px;
+  font-size:13.5px;margin-top:10px}
+.guide h4{margin:16px 0 4px;font-size:15px}
+.toast{position:fixed;inset-inline:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;z-index:60}
+.toast>div{background:#111827;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);transition:.2s}
+.toast>div.show{opacity:1;transform:none}
+.foot{margin-top:26px;text-align:center;font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--muted);text-decoration:underline}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+@media(max-width:420px){ .hero h1{font-size:21px} .qtext{font-size:17px} .opt{font-size:15px} }
+@media print{ .topbar,.navrow,.foot{display:none} body{background:#fff} }
+
+/* sql blocks in the guide */
+.sqlbox{margin:10px 0}
+.sqlbox pre{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;
+  overflow:auto;max-height:300px;direction:ltr;text-align:left;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;white-space:pre;margin:0}
+.sqlbox .btn{margin-top:8px}
+.guide ul{padding-inline-start:20px;margin:8px 0}
+.guide li{margin-bottom:12px;font-size:14.5px;line-height:1.95}
+
+.btn.dghost{background:transparent;color:var(--bad);border:1px solid var(--line)}
+.btn.dghost:hover{background:var(--bad-bg)}
+
+@media print{
+  html,body{background:#fff;height:auto}
+  .page{padding:0 !important}
+  .guide>h2:first-child{margin-top:0}
+  .topbar,.toast,.navrow,.foot,.btn{display:none !important}
+  .card{border:0;box-shadow:none;padding:0}
+  .sqlbox pre{max-height:none;overflow:visible;white-space:pre-wrap;word-break:break-word;font-size:10px;line-height:1.4}
+  .guide li{page-break-inside:avoid}
+  h4{page-break-after:avoid}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="dot"></span><span id="brandTitle">بنك أسئلة CNS</span></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" data-act="theme" title="الوضع الليلي/النهاري">◐</button>
+    <button class="icon-btn" data-act="nav-admin" id="adminBtn" style="display:none">الإدارة</button>
+    <button class="icon-btn" data-act="nav-home" id="userBtn" style="display:none"></button>
+  </div>
+</header>
+<main class="wrap" id="view">
+  <div class="card" style="margin-top:20px"><div class="empty">بيحمّل...</div></div>
+</main>
+<div class="toast" id="toast"></div>
+<noscript><div class="wrap"><div class="card">الموقع محتاج JavaScript مفعّل في المتصفح.</div></div></noscript>
+
+<template id="guideTpl"><h2 style="margin-top:0">من الصفر للينك شغال</h2>
+<p class="muted" style="margin:0 0 6px">كل الخطوات دي بتتعمل من متصفح الموبايل أو الآيباد، من غير كمبيوتر.</p>
+
+<h4>الجزء الأول: ارفع الموقع (5 دقايق)</h4>
+<ol>
+<li>افتح <code>github.com</code> واعمل حساب مجاني (Sign up).</li>
+<li>من الزرار <b>+</b> اللي فوق → <b>New repository</b>. الاسم <code>cns-quiz</code>، واختار <b>Public</b>، وبعدين <b>Create repository</b>.</li>
+<li>في صفحة المستودع: <b>Add file</b> → <b>Upload files</b> → اختار ملف <code>index.html</code> من الموبايل → <b>Commit changes</b>.</li>
+<li><b>Settings</b> → <b>Pages</b> → تحت <b>Build and deployment</b>: Source = <b>Deploy from a branch</b>، Branch = <b>main</b>، المجلد = <b>/ (root)</b> → <b>Save</b>.</li>
+<li>استنى دقيقة، وبعدها افتح <code>https://اسم-المستخدم.github.io/cns-quiz/</code>. ده لينكك الثابت.</li>
+</ol>
+
+<h4>الجزء التاني: الحسابات وحفظ التقدم (10 دقايق)</h4>
+<p>عشان كل طالب يعمل حساب وتقدمه يتحفظ على السيرفر، محتاجين قاعدة بيانات مجانية. هنستخدم <b>Supabase</b>.</p>
+<ol start="6">
+<li>افتح <code>supabase.com</code> → <b>Start your project</b> → سجل بحساب GitHub نفسه (أسهل وأسرع).</li>
+<li><b>New project</b>: الاسم <code>cns-quiz</code>، باسورد للداتابيز (احفظه)، وRegion = <b>Frankfurt</b> (أقرب لمصر) → <b>Create new project</b> → استنى دقيقتين لحد ما يخلص التجهيز.</li>
+<li>من القائمة الجانبية: <b>SQL Editor</b> → <b>New query</b> → الصق السكربت ده كله → دوس <b>Run</b>:
+<div class="sqlbox"><pre>-- جداول الموقع + الحماية
+create table if not exists public.questions (
+  id uuid primary key default gen_random_uuid(),
+  lesson_id text not null,
+  lesson text not null,
+  q text not null,
+  options jsonb not null default '[]'::jsonb,
+  answer int not null default 0,
+  explanation text default '',
+  position int default 0,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.profiles (
+  id uuid primary key references auth.users on delete cascade,
+  email text,
+  name text default '',
+  is_admin boolean default false,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.progress (
+  user_id uuid references auth.users on delete cascade,
+  question_id uuid references public.questions on delete cascade,
+  correct boolean default false,
+  last_at timestamptz default now(),
+  primary key (user_id, question_id)
+);
+
+alter table public.questions enable row level security;
+alter table public.profiles enable row level security;
+alter table public.progress enable row level security;
+
+drop policy if exists "q_read" on public.questions;
+create policy "q_read" on public.questions for select using (true);
+
+drop policy if exists "q_admin" on public.questions;
+create policy "q_admin" on public.questions for all
+  using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.is_admin))
+  with check (exists (select 1 from public.profiles p where p.id = auth.uid() and p.is_admin));
+
+drop policy if exists "p_self_read" on public.profiles;
+create policy "p_self_read" on public.profiles for select using (auth.uid() = id);
+
+drop policy if exists "p_self_update" on public.profiles;
+create policy "p_self_update" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
+
+drop policy if exists "p_self_insert" on public.profiles;
+create policy "p_self_insert" on public.profiles for insert with check (auth.uid() = id);
+
+drop policy if exists "pr_own" on public.progress;
+create policy "pr_own" on public.progress for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+create or replace function public.handle_new_user()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.profiles (id, email, name)
+  values (new.id, new.email, coalesce(new.raw_user_meta_data->>'name', ''))
+  on conflict (id) do nothing;
+  return new;
+end; $$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();</pre>
+<button class="btn sm alt" data-act="copy-sql">انسخ السكربت</button></div>
+لازم يطلعلك <b>Success. No rows returned</b>. لو ظهر خطأ، ابعتلي نصه.</li>
+<li>افتح لينك موقعك → <b>حساب جديد</b> → سجل بإيميلك وكلمة سر.</li>
+<li>ارجع لـ SQL Editor، وبدّل الإيميل ده بإيميلك، وشغّل السطر عشان تبقى انت الأدمن:
+<div class="sqlbox"><pre>update public.profiles set is_admin = true where email = 'YOUR-EMAIL@example.com';</pre>
+<button class="btn sm alt" data-act="copy-sql">انسخ</button></div></li>
+<li>في Supabase: <b>Settings</b> (تحت خالص في القائمة) → <b>API</b> → انسخ <b>Project URL</b> و<b>anon public</b>.</li>
+<li>في موقعك افتح <code>لينكك/#admin</code> → <b>الإعدادات</b> → الصق القيمتين → <b>حفظ</b> → دوس <b>نزّل نسخة الموقع مضبوطة</b>.</li>
+<li>ارفع الملف اللي نزل مكان القديم: GitHub → المستودع → <b>Add file</b> → <b>Upload files</b> → <code>index.html</code> → <b>Commit changes</b>.</li>
+</ol>
+
+<h4>الجزء التالت: الاستخدام اليومي</h4>
+<ul>
+<li><b>إضافة أسئلة:</b> <code>#admin</code> → <b>إضافة سؤال</b> → الدرس والسؤال والاختيارات والإجابة والشرح → <b>أضف السؤال</b>. الطالب بيشوفه أول ما يعمل تحديث للصفحة.</li>
+<li><b>الطلبة:</b> ابعتلهم اللينك، يعملوا حساب بالاسم والإيميل، وتقدمهم بيتحفظ ويتفتح من أي جهاز.</li>
+<li><b>لو الطلبة مش قادرين يسجلوا</b> وبيطلع طلب تأكيد إيميل: Supabase → <b>Authentication</b> → <b>Sign In / Providers</b> → <b>Email</b> → اقفل <b>Confirm email</b> → Save.</li>
+<li><b>أسئلة تجريبية:</b> لو بدأت بقاعدة فاضية، من <b>الإعدادات</b> دوس <b>استورد الأسئلة التجريبية</b> وبعدين عدّلهم أو امسحهم.</li>
+</ul>
+
+<h4>حاجات مهمة</h4>
+<ul>
+<li>المستودع لازم يبقى <b>Public</b>، لأن GitHub Pages المجاني شغال مع Public بس.</li>
+<li>الـ <b>anon key</b> مش سر ومش خطر: مفتاح عام، والحماية كلها من قواعد الصلاحيات في السكربت (كل طالب بيشوف تقدمه هو، والتعديل عليك انت لوحدك).</li>
+<li>متمسحش مشروع Supabase، ومتغيرش كلمة سر الداتابيز.</li>
+<li><b>لو مش عايز تعمل الخطوات 11 و12 بنفسك:</b> ابعتلي <b>Project URL</b> والـ <b>anon key</b> في الشات، وأنا أرجّعلك <code>index.html</code> جاهز ترفعه مرة واحدة.</li>
+<li>الآيباد بنفس الخطوات بالظبط.</li>
+</ul>
+</template>
+
+<script id="qz-config">/*CONFIG_START*/window.QZ_CONFIG={"supabaseUrl":"","supabaseAnonKey":"","siteTitle":"بنك أسئلة CNS"};/*CONFIG_END*/</script>
+<script>
+/* Sample CNS question bank — real MCQs with explanations. Delete or edit them from the admin page. */
+const SEED = {
+  version: 1,
+  questions: [
+    { id:"cwm-1", lesson_id:"cerebrum-white-matter", lesson:"Cerebrum White Matter", position:1,
+      q:"The corpus callosum is mainly composed of:",
+      options:["Projection fibers","Commissural fibers","Association fibers","Ascending sensory fibers","Cerebellar efferents"],
+      answer:1,
+      explanation:"Commissural fibers connect corresponding areas of the two cerebral hemispheres, and the corpus callosum is the largest commissure in the brain." },
+    { id:"cwm-2", lesson_id:"cerebrum-white-matter", lesson:"Cerebrum White Matter", position:2,
+      q:"Which of the following passes through the posterior limb of the internal capsule?",
+      options:["Frontopontine fibers","Anterior thalamic radiation","Corticospinal fibers","Olfactory tract","Optic nerve"],
+      answer:2,
+      explanation:"The genu carries corticonuclear fibers, the anterior limb carries frontopontine fibers and the anterior thalamic radiation, and the posterior limb carries the corticospinal fibers together with sensory thalamocortical fibers." },
+    { id:"cwm-3", lesson_id:"cerebrum-white-matter", lesson:"Cerebrum White Matter", position:3,
+      q:"Association fibers connect:",
+      options:["Cortical areas within the same hemisphere","The two cerebral hemispheres","The cortex with the spinal cord","The cortex with the cerebellum","The thalamus with the cortex"],
+      answer:0,
+      explanation:"Association fibers are intrahemispheric: they link cortical areas of the same side (short arcuate fibers and long bundles such as the superior longitudinal fasciculus)." },
+
+    { id:"tha-1", lesson_id:"thalamus", lesson:"Thalamus", position:4,
+      q:"The ventral posterolateral (VPL) nucleus of the thalamus relays:",
+      options:["Somatic sensory input from the face","Somatic sensory input from the contralateral body","Visual input","Auditory input","Motor output to the spinal cord"],
+      answer:1,
+      explanation:"The VPL receives the spinothalamic and medial lemniscus fibers from the contralateral body and projects to the primary somatosensory cortex. The face is relayed by the VPM." },
+    { id:"tha-2", lesson_id:"thalamus", lesson:"Thalamus", position:5,
+      q:"The ventral posteromedial (VPM) nucleus receives sensory input from:",
+      options:["The contralateral lower limb","The face","The retina","The cochlea","The cerebellar cortex"],
+      answer:1,
+      explanation:"The VPM receives trigeminal (and taste) fibers from the face and projects to the face area of the somatosensory cortex." },
+    { id:"tha-3", lesson_id:"thalamus", lesson:"Thalamus", position:6,
+      q:"Which thalamic nucleus is a major relay in the motor circuit with the basal ganglia and the cerebellum?",
+      options:["Ventral lateral (VL) nucleus","Pulvinar","Lateral geniculate body","Medial geniculate body","Anterior nucleus"],
+      answer:0,
+      explanation:"The VL nucleus receives fibers from the basal ganglia (via the globus pallidus) and the cerebellum (via the dentate nucleus) and projects to the motor cortex." },
+
+    { id:"mot-1", lesson_id:"motor-lesions", lesson:"Motor Lesions (UMN vs LMN)", position:7,
+      q:"Which finding favors an upper motor neuron lesion rather than a lower motor neuron lesion?",
+      options:["Marked muscle atrophy","Fasciculations","Positive Babinski sign","Areflexia","Fibrillations"],
+      answer:2,
+      explanation:"Upper motor neuron lesions give spasticity, hyperreflexia, a positive Babinski sign and little atrophy. Lower motor neuron lesions give flaccid paralysis, areflexia, marked atrophy, fasciculations and fibrillations." },
+    { id:"mot-2", lesson_id:"motor-lesions", lesson:"Motor Lesions (UMN vs LMN)", position:8,
+      q:"Fasciculations with marked muscle atrophy indicate:",
+      options:["An upper motor neuron lesion","A lower motor neuron lesion","A cerebellar lesion","A basal ganglia lesion","A dorsal column lesion"],
+      answer:1,
+      explanation:"Fasciculations and marked atrophy are signs of denervation, so they point to a lower motor neuron lesion." },
+
+    { id:"sc-1", lesson_id:"spinal-cord", lesson:"Spinal Cord", position:9,
+      q:"The dorsal column–medial lemniscus pathway carries:",
+      options:["Pain and temperature","Fine touch, vibration and conscious proprioception","Crude touch only","Motor commands to skeletal muscle","Autonomic fibers"],
+      answer:1,
+      explanation:"The dorsal columns carry fine (discriminative) touch, vibration and conscious proprioception; they ascend ipsilaterally and cross in the medulla." },
+    { id:"sc-2", lesson_id:"spinal-cord", lesson:"Spinal Cord", position:10,
+      q:"Pain and temperature fibers of the spinothalamic tract decussate:",
+      options:["In the medulla oblongata","In the midbrain","In the anterior white commissure of the spinal cord, within 1–2 segments of entry","In the posterior column","Above the thalamus"],
+      answer:2,
+      explanation:"Second-order spinothalamic neurons cross in the anterior white commissure close to their level of entry, then ascend in the opposite lateral funiculus." },
+    { id:"sc-3", lesson_id:"spinal-cord", lesson:"Spinal Cord", position:11,
+      q:"A unilateral lesion of the dorsal columns produces loss of fine touch and proprioception:",
+      options:["On the same side, below the lesion","On the opposite side, below the lesion","On both sides at the level of the lesion only","On the opposite side, above the lesion","In the face only"],
+      answer:0,
+      explanation:"Dorsal column fibers ascend on the same side and cross in the medulla, so a spinal cord lesion causes same-side loss below the level of the lesion." },
+
+    { id:"fv-1", lesson_id:"fourth-ventricle-csf", lesson:"Fourth Ventricle & CSF", position:12,
+      q:"The fourth ventricle communicates with the subarachnoid space through:",
+      options:["The cerebral aqueduct only","The median aperture and the two lateral apertures","The interventricular foramina","The central canal only","The arachnoid granulations"],
+      answer:1,
+      explanation:"CSF leaves the fourth ventricle through the median aperture (of Magendie) and the two lateral apertures (of Luschka) into the subarachnoid space." },
+    { id:"fv-2", lesson_id:"fourth-ventricle-csf", lesson:"Fourth Ventricle & CSF", position:13,
+      q:"Cerebrospinal fluid is mainly produced by:",
+      options:["The arachnoid granulations","The ependymal cells of the central canal","The choroid plexus","The pia mater","The cerebral capillaries"],
+      answer:2,
+      explanation:"The choroid plexus of the lateral, third and fourth ventricles produces most of the CSF; the arachnoid granulations absorb it." },
+
+    { id:"cbg-1", lesson_id:"cerebellum-basal-ganglia", lesson:"Cerebellum & Basal Ganglia", position:14,
+      q:"Intention tremor, dysmetria and dysdiadochokinesia point to a lesion of:",
+      options:["The cerebellum","The basal ganglia","The dorsal columns","The corticospinal tract","The oculomotor nerve"],
+      answer:0,
+      explanation:"These are cerebellar signs; they are tested on the same side as a cerebellar hemisphere lesion." },
+    { id:"cbg-2", lesson_id:"cerebellum-basal-ganglia", lesson:"Cerebellum & Basal Ganglia", position:15,
+      q:"Parkinson's disease results mainly from degeneration of dopaminergic neurons in:",
+      options:["The caudate nucleus","The globus pallidus","The substantia nigra pars compacta","The subthalamic nucleus","The red nucleus"],
+      answer:2,
+      explanation:"Loss of dopaminergic neurons of the substantia nigra pars compacta reduces the excitatory drive to the putamen, producing rigidity, tremor and bradykinesia." },
+
+    { id:"np-1", lesson_id:"neurophysiology", lesson:"Neurophysiology Basics", position:16,
+      q:"The resting membrane potential of a typical neuron is closest to the equilibrium potential of:",
+      options:["Sodium","Calcium","Chloride","Potassium","Bicarbonate"],
+      answer:3,
+      explanation:"At rest the membrane is far more permeable to K+ than to other ions, so the resting potential (about −70 mV) lies near the K+ equilibrium potential (about −90 mV)." },
+    { id:"np-2", lesson_id:"neurophysiology", lesson:"Neurophysiology Basics", position:17,
+      q:"Rods are best suited for:",
+      options:["Colour vision in bright light","High-acuity vision in bright light","Vision in dim light","Detecting rapid colour changes","Fine visual acuity"],
+      answer:2,
+      explanation:"Rods contain rhodopsin, are extremely sensitive to light and serve scotopic (dim-light) vision, but they do not signal colour and give low acuity." }
+  ]
+};
+
+</script>
+<script>
+(function () {
+"use strict";
+
+/* ============================================================
+   0. helpers
+   ============================================================ */
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var esc = function (s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+};
+function read(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+var toastT;
+function toast(msg) {
+  var t = $("#toast"); if (!t) return;
+  t.innerHTML = "<div>" + esc(msg) + "</div>";
+  var d = t.firstChild;
+  requestAnimationFrame(function () { d.classList.add("show"); });
+  clearTimeout(toastT);
+  toastT = setTimeout(function () {
+    d.classList.remove("show");
+    setTimeout(function () { t.innerHTML = ""; }, 240);
+  }, 2600);
+}
+function slug(s) {
+  return String(s || "").toLowerCase().trim()
+    .replace(/[^a-z0-9\u0600-\u06FF]+/g, "-").replace(/^-+|-+$/g, "") || ("l-" + Date.now().toString(36));
+}
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function download(name, text, type) {
+  var b = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  var u = URL.createObjectURL(b), a = document.createElement("a");
+  a.href = u; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 600);
+}
+function b64utf8(str) {
+  var bytes = new TextEncoder().encode(str), bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+var LK = ["A", "B", "C", "D", "E", "F"];
+
+/* ============================================================
+   1. state
+   ============================================================ */
+var state = {
+  cfg: null, api: null, user: null, questions: [], progress: {},
+  filter: "all", count: 20, session: null, view: "home",
+  adminTab: "list", editId: null, busy: false, backend: "local", loadError: null
+};
+
+/* ============================================================
+   2. backends
+   ============================================================ */
+function LocalApi() { this.kind = "local"; }
+LocalApi.prototype.restore = function () { return Promise.resolve(read("qz.local.user", null)); };
+LocalApi.prototype.signUp = function (name, email, pass) {
+  var u = { id: "local-" + slug(email || name || "me"), email: email || "", name: name || "طالب", is_admin: true };
+  write("qz.local.user", u); return Promise.resolve(u);
+};
+LocalApi.prototype.signIn = function (email, pass) {
+  var u = read("qz.local.user", null);
+  if (!u) return Promise.reject(new Error("مفيش حساب على الجهاز ده. اعمل حساب جديد من التبويب التاني."));
+  return Promise.resolve(u);
+};
+LocalApi.prototype.signOut = function () { del("qz.local.user"); return Promise.resolve(); };
+LocalApi.prototype.listQuestions = function () {
+  var q = read("qz.local.questions", null);
+  if (!q) { q = JSON.parse(JSON.stringify(SEED.questions)); write("qz.local.questions", q); }
+  return Promise.resolve(q);
+};
+LocalApi.prototype.createQuestion = function (q) {
+  var all = read("qz.local.questions", []);
+  q.id = q.id || ("q-" + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100));
+  all.push(q); write("qz.local.questions", all); return Promise.resolve(q);
+};
+LocalApi.prototype.updateQuestion = function (q) {
+  var all = read("qz.local.questions", []);
+  for (var i = 0; i < all.length; i++) if (all[i].id === q.id) all[i] = q;
+  write("qz.local.questions", all); return Promise.resolve(q);
+};
+LocalApi.prototype.deleteQuestion = function (id) {
+  var all = read("qz.local.questions", []).filter(function (x) { return x.id !== id; });
+  write("qz.local.questions", all); return Promise.resolve();
+};
+LocalApi.prototype.listProgress = function () { return Promise.resolve(read("qz.local.progress", {})); };
+LocalApi.prototype.saveProgress = function (qid, correct) {
+  var p = read("qz.local.progress", {}); p[qid] = !!correct; write("qz.local.progress", p);
+  return Promise.resolve();
+};
+
+function SupaApi(url, key) {
+  this.kind = "supabase";
+  this.url = String(url).replace(/\/+$/, "");
+  this.key = key;
+  this.sess = read("qz.sb.session", null);
+}
+SupaApi.prototype.setSession = function (d) {
+  this.sess = {
+    access_token: d.access_token, refresh_token: d.refresh_token,
+    expires_at: Date.now() + ((d.expires_in || 3600) * 1000) - 30000,
+    user: d.user || (this.sess && this.sess.user) || null
+  };
+  write("qz.sb.session", this.sess);
+};
+SupaApi.prototype.refresh = function () {
+  var self = this;
+  if (!this.sess || !this.sess.refresh_token) return Promise.reject(new Error("انتهت الجلسة. سجل دخول تاني."));
+  return fetch(this.url + "/auth/v1/token?grant_type=refresh_token", {
+    method: "POST", headers: { apikey: this.key, "Content-Type": "application/json" },
+    body: JSON.stringify({ refresh_token: this.sess.refresh_token })
+  }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error_description || d.msg || "انتهت الجلسة"); self.setSession(d); }); });
+};
+SupaApi.prototype.req = function (path, opt) {
+  opt = opt || {};
+  var self = this;
+  var headers = { apikey: this.key, "Content-Type": "application/json" };
+  var hh = opt.headers || {};
+  for (var k in hh) headers[k] = hh[k];
+  var token = (opt.auth !== false && this.sess && this.sess.access_token) ? this.sess.access_token : this.key;
+  headers["Authorization"] = "Bearer " + token;
+  return fetch(this.url + path, {
+    method: opt.method || "GET", headers: headers,
+    body: opt.body ? JSON.stringify(opt.body) : undefined
+  }).then(function (res) {
+    return res.text().then(function (txt) {
+      var data = null;
+      try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
+      if (res.status === 401 && opt.auth !== false && self.sess && self.sess.refresh_token && !opt._retried) {
+        return self.refresh().then(function () { opt._retried = true; return self.req(path, opt); });
+      }
+      if (!res.ok) {
+        var m = (data && (data.msg || data.message || data.error_description || data.error || data.hint)) || ("HTTP " + res.status);
+        var err = new Error(m); err.status = res.status; throw err;
+      }
+      return data;
+    });
+  });
+};
+SupaApi.prototype.loadProfile = function () {
+  var self = this;
+  var uid = this.sess && this.sess.user && this.sess.user.id;
+  if (!uid) return Promise.resolve(null);
+  return this.req("/rest/v1/profiles?select=id,email,name,is_admin&id=eq." + uid).then(function (rows) {
+    var p = (rows && rows[0]) || { id: uid, email: self.sess.user.email, name: "", is_admin: false };
+    return p;
+  });
+};
+SupaApi.prototype.restore = function () {
+  var self = this;
+  if (!this.sess || !this.sess.access_token) return Promise.resolve(null);
+  return this.loadProfile().catch(function () { return null; });
+};
+SupaApi.prototype.signUp = function (name, email, password) {
+  var self = this;
+  return this.req("/auth/v1/signup", { method: "POST", auth: false, body: { email: email, password: password, data: { name: name } } })
+    .then(function (d) {
+      if (!d || !d.access_token) { var e = new Error("confirm"); e.code = "CONFIRM"; throw e; }
+      self.setSession(d);
+      return self.loadProfile().then(function (p) { return p || { id: d.user.id, email: email, name: name, is_admin: false }; });
+    });
+};
+SupaApi.prototype.signIn = function (email, password) {
+  var self = this;
+  return this.req("/auth/v1/token?grant_type=password", { method: "POST", auth: false, body: { email: email, password: password } })
+    .then(function (d) {
+      self.setSession(d);
+      return self.loadProfile().then(function (p) { return p || { id: d.user.id, email: email, name: "", is_admin: false }; });
+    });
+};
+SupaApi.prototype.signOut = function () {
+  var self = this;
+  var done = function () { self.sess = null; del("qz.sb.session"); };
+  return this.req("/auth/v1/logout", { method: "POST" }).then(done, done);
+};
+SupaApi.prototype.listQuestions = function () {
+  return this.req("/rest/v1/questions?select=id,lesson_id,lesson,q,options,answer,explanation,position&order=position.asc,created_at.asc");
+};
+SupaApi.prototype.createQuestion = function (q) {
+  var body = { lesson_id: q.lesson_id, lesson: q.lesson, q: q.q, options: q.options, answer: q.answer, explanation: q.explanation, position: q.position };
+  return this.req("/rest/v1/questions", { method: "POST", headers: { Prefer: "return=representation" }, body: body })
+    .then(function (rows) { return rows && rows[0] ? rows[0] : q; });
+};
+SupaApi.prototype.updateQuestion = function (q) {
+  var body = { lesson_id: q.lesson_id, lesson: q.lesson, q: q.q, options: q.options, answer: q.answer, explanation: q.explanation, position: q.position };
+  return this.req("/rest/v1/questions?id=eq." + encodeURIComponent(q.id), { method: "PATCH", headers: { Prefer: "return=representation" }, body: body })
+    .then(function (rows) { return rows && rows[0] ? rows[0] : q; });
+};
+SupaApi.prototype.deleteQuestion = function (id) {
+  return this.req("/rest/v1/questions?id=eq." + encodeURIComponent(id), { method: "DELETE" });
+};
+SupaApi.prototype.listProgress = function () {
+  if (!this.sess) return Promise.resolve({});
+  return this.req("/rest/v1/progress?select=question_id,correct").then(function (rows) {
+    var m = {};
+    (rows || []).forEach(function (r) { m[r.question_id] = !!r.correct; });
+    return m;
+  });
+};
+SupaApi.prototype.saveProgress = function (qid, correct) {
+  if (!this.sess) return Promise.resolve();
+  return this.req("/rest/v1/progress?on_conflict=user_id,question_id", {
+    method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
+    body: { user_id: this.sess.user.id, question_id: qid, correct: !!correct, last_at: new Date().toISOString() }
+  });
+};
+
+/* ============================================================
+   3. boot
+   ============================================================ */
+function boot() {
+  var base = window.QZ_CONFIG || {};
+  var over = read("qz.cfg.override", {});
+  state.cfg = {
+    supabaseUrl: over.supabaseUrl || base.supabaseUrl || "",
+    supabaseAnonKey: over.supabaseAnonKey || base.supabaseAnonKey || "",
+    siteTitle: over.siteTitle || base.siteTitle || "بنك أسئلة CNS"
+  };
+  document.title = state.cfg.siteTitle;
+  var bt = $("#brandTitle"); if (bt) bt.textContent = state.cfg.siteTitle;
+  applyTheme(read("qz.theme", "auto"));
+
+  if (state.cfg.supabaseUrl && state.cfg.supabaseAnonKey) {
+    state.backend = "supabase";
+    state.api = new SupaApi(state.cfg.supabaseUrl, state.cfg.supabaseAnonKey);
+  } else {
+    state.backend = "local";
+    state.api = new LocalApi();
+  }
+
+  state.session = read("qz.session.v1", null);
+  state.count = read("qz.count", 20);
+
+  state.api.restore().then(function (u) {
+    state.user = u;
+    return refreshQuestions();
+  }).catch(function () { return refreshQuestions(); }).then(function () {
+    if (state.user) return refreshProgress();
+  }).then(function () {
+    route();
+  }).catch(function (e) {
+    state.loadError = e.message || String(e);
+    route();
+  });
+}
+
+function refreshQuestions() {
+  return state.api.listQuestions().then(function (rows) {
+    var list = (rows || []).map(function (q) {
+      return {
+        id: q.id, lesson_id: q.lesson_id || slug(q.lesson || "عام"), lesson: q.lesson || "عام",
+        q: q.q, options: Array.isArray(q.options) ? q.options : [], answer: Number(q.answer) || 0,
+        explanation: q.explanation || "", position: Number(q.position) || 0
+      };
+    });
+    if (!list.length && state.backend === "local") list = JSON.parse(JSON.stringify(SEED.questions));
+    state.questions = list;
+    state.loadError = null;
+  }).catch(function (e) {
+    state.questions = JSON.parse(JSON.stringify(SEED.questions));
+    state.loadError = e.message || String(e);
+  });
+}
+function refreshProgress() {
+  return state.api.listProgress().then(function (p) { state.progress = p || {}; }).catch(function () { state.progress = {}; });
+}
+
+/* ============================================================
+   4. theme + chrome
+   ============================================================ */
+function applyTheme(mode) {
+  var t = mode;
+  if (mode === "auto") t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+  write("qz.theme", mode);
+}
+function chrome() {
+  var adminBtn = $("#adminBtn"), userBtn = $("#userBtn");
+  if (state.user) {
+    userBtn.style.display = "";
+    userBtn.textContent = (state.user.name || state.user.email || "حسابي").slice(0, 14);
+  } else { userBtn.style.display = "none"; }
+  if (state.user && state.user.is_admin) adminBtn.style.display = "";
+  else adminBtn.style.display = "none";
+}
+
+/* ============================================================
+   5. routing
+   ============================================================ */
+function route() {
+  var h = (location.hash || "#/").replace(/^#\/?/, "").split("?")[0];
+  if (h === "quiz" && state.session && !state.session.done) state.view = "quiz";
+  else if (h === "result" && state.session && state.session.done) state.view = "result";
+  else if (h === "admin" && state.user) state.view = "admin";
+  else state.view = "home";
+  render();
+  window.scrollTo(0, 0);
+}
+function go(v) {
+  if (v === "home") location.hash = "#/";
+  else if (v === "quiz") location.hash = "#/quiz";
+  else if (v === "result") location.hash = "#/result";
+  else if (v === "admin") location.hash = "#/admin";
+  else { state.view = v; render(); }
+  if (location.hash === "#" + "/" + v) { state.view = v; render(); }
+}
+function render() {
+  chrome();
+  var v = state.view;
+  if (!state.user) return renderAuth();
+  if (v === "quiz" && state.session) return renderQuiz();
+  if (v === "result" && state.session) return renderResult();
+  if (v === "admin") return renderAdmin();
+  return renderHome();
+}
+
+/* ============================================================
+   6. auth view
+   ============================================================ */
+var authMode = "login";
+function renderAuth() {
+  var local = state.backend === "local";
+  var html = "";
+  html += '<div class="hero"><h1>' + esc(state.cfg.siteTitle) + "</h1><p>أسئلة تفاعلية بالتصحيح والشرح، وتقدمك محفوظ في حسابك.</p></div>";
+  if (local) {
+    html += '<div class="banner">وضع التجربة: لسه مش موصول بقاعدة بيانات، فالتقدم والأسئلة محفوظين على الجهاز ده بس. لما تجهز حسابك، كل حاجة تتحفظ على السيرفر.</div>';
+  }
+  html += '<div class="card">';
+  if (!local) {
+    html += '<div class="tabs" style="margin-top:0">' +
+      '<button class="tab" data-act="auth-tab" data-m="login" aria-selected="' + (authMode === "login") + '">دخول</button>' +
+      '<button class="tab" data-act="auth-tab" data-m="signup" aria-selected="' + (authMode === "signup") + '">حساب جديد</button>' +
+      "</div>";
+  }
+  if (local) {
+    html += '<label class="f" for="aName">اسمك</label><input id="aName" type="text" placeholder="مثال: مصطفى" autocomplete="name">';
+    html += '<button class="btn block" data-act="do-local" style="margin-top:16px">ابدأ</button>';
+  } else if (authMode === "login") {
+    html += '<label class="f" for="aEmail">الإيميل</label><input id="aEmail" type="text" inputmode="email" autocomplete="email" dir="ltr">';
+    html += '<label class="f" for="aPass">كلمة السر</label><input id="aPass" type="password" autocomplete="current-password" dir="ltr">';
+    html += '<button class="btn block" data-act="do-login" style="margin-top:16px">دخول</button>';
+    html += '<p class="muted" style="margin:12px 0 0">لو مش عندك حساب، دوس «حساب جديد» فوق.</p>';
+  } else {
+    html += '<label class="f" for="aName">الاسم</label><input id="aName" type="text" placeholder="اسمك اللي هيظهر" autocomplete="name">';
+    html += '<label class="f" for="aEmail">الإيميل</label><input id="aEmail" type="text" inputmode="email" autocomplete="email" dir="ltr">';
+    html += '<label class="f" for="aPass">كلمة السر (6 حروف على الأقل)</label><input id="aPass" type="password" autocomplete="new-password" dir="ltr">';
+    html += '<button class="btn block" data-act="do-signup" style="margin-top:16px">اعمل حساب</button>';
+  }
+  html += '<div class="status" id="authStatus"></div>';
+  html += "</div>";
+  html += '<div class="foot">الموقع بتاعك انت، مش تابع لأي جهة تانية.</div>';
+  $("#view").innerHTML = html;
+}
+
+function authErr(msg) {
+  var s = $("#authStatus");
+  if (!s) return;
+  s.className = "status show no";
+  s.textContent = msg;
+}
+function authOk(msg) {
+  var s = $("#authStatus");
+  if (!s) return;
+  s.className = "status show ok";
+  s.textContent = msg;
+}
+function val(id) { var e = $(id); return e ? e.value.trim() : ""; }
+function busyBtn(b, on, label) {
+  if (!b) return;
+  b.disabled = on;
+  if (on) { b.dataset.old = b.textContent; b.textContent = label || "لحظة..."; }
+  else if (b.dataset.old) b.textContent = b.dataset.old;
+}
+
+/* ============================================================
+   7. home view
+   ============================================================ */
+function lessons() {
+  var seen = {}, out = [];
+  state.questions.forEach(function (q) {
+    if (!seen[q.lesson_id]) { seen[q.lesson_id] = { id: q.lesson_id, name: q.lesson, n: 0, done: 0 }; out.push(seen[q.lesson_id]); }
+    seen[q.lesson_id].n++;
+    if (state.progress[q.id] !== undefined) seen[q.lesson_id].done++;
+  });
+  return out;
+}
+function renderHome() {
+  var qs = state.questions, ls = lessons();
+  var answered = 0, correct = 0;
+  qs.forEach(function (q) { if (state.progress[q.id] !== undefined) { answered++; if (state.progress[q.id]) correct++; } });
+  var pct = answered ? Math.round(correct / answered * 100) : 0;
+  var name = (state.user && (state.user.name || state.user.email)) || "يا صديقي";
+
+  var html = "";
+  html += '<div class="hero"><h1>أهلاً ' + esc(name) + "</h1><p>" + qs.length + " سؤال في " + ls.length + " دروس. جاوب، شوف الشرح، وتقدمك بيتحفظ.</p>";
+  html += '<div class="kpis">' +
+    '<div class="kpi"><b>' + qs.length + "</b><span>سؤال</span></div>" +
+    '<div class="kpi"><b>' + answered + "</b><span>حلّيتهم</span></div>" +
+    '<div class="kpi"><b>' + pct + "%</b><span>نسبة الصح</span></div>" +
+    "</div></div>";
+
+  if (state.loadError) {
+    html += '<div class="banner">مش قادر أوصل لقاعدة البيانات دلوقتي (' + esc(state.loadError) + '). بيعرض الأسئلة التجريبية.</div>';
+  }
+  if (state.backend === "local") {
+    html += '<div class="banner">وضع التجربة: البيانات محفوظة على الجهاز ده فقط. اربط الموقع بقاعدة بياناتك من صفحة الإعدادات عشان تتحفظ للطلبة.</div>';
+  }
+
+  if (state.session && !state.session.done && state.session.ids && state.session.i < state.session.ids.length) {
+    html += '<div class="card"><h2>عندك محاولة مفتوحة</h2><p class="muted" style="margin:0 0 12px">' +
+      (state.session.i) + " من " + state.session.ids.length + " سؤال</p>" +
+      '<button class="btn" data-act="resume">كمّل من حيث وقفت</button></div>';
+  }
+
+  html += '<div class="card"><h2>اختار الدرس</h2><div class="chips">';
+  html += '<button class="chip" data-act="lesson" data-id="all" aria-pressed="' + (state.filter === "all") + '">كل الدروس <small>' + qs.length + "</small></button>";
+  ls.forEach(function (l) {
+    html += '<button class="chip" data-act="lesson" data-id="' + esc(l.id) + '" aria-pressed="' + (state.filter === l.id) + '">' +
+      esc(l.name) + " <small>" + l.n + "</small></button>";
+  });
+  html += "</div>";
+  html += '<h3>عدد الأسئلة في المحاولة</h3><div class="chips">';
+  [10, 20, 30, 0].forEach(function (n) {
+    var label = n === 0 ? "الكل" : String(n);
+    html += '<button class="chip" data-act="count" data-n="' + n + '" aria-pressed="' + (state.count === n) + '">' + label + "</button>";
+  });
+  html += "</div>";
+  var pool = poolSize();
+  html += '<div class="navrow"><button class="btn block" data-act="start" ' + (pool ? "" : "disabled") + ">ابدأ الاختبار" +
+    (pool ? " (" + Math.min(state.count || pool, pool) + ")" : "") + "</button></div>";
+  html += "</div>";
+
+  html += '<div class="card"><h2>حسابك</h2><p class="muted" style="margin:0 0 12px">' +
+    esc(state.user.email || (state.backend === "local" ? "حساب محلي على الجهاز" : "")) +
+    (state.user.is_admin ? ' · <span class="pill">أدمن</span>' : "") + "</p>" +
+    '<div class="row"><button class="btn ghost" data-act="logout">تسجيل خروج</button>' +
+    (state.user.is_admin ? '<button class="btn alt" data-act="nav-admin">لوحة الإدارة</button>' : "") + "</div></div>";
+
+  html += '<div class="foot">' + esc(state.cfg.siteTitle) + " · موقع مستقل</div>";
+  $("#view").innerHTML = html;
+}
+function poolQuestions() {
+  return state.questions.filter(function (q) { return state.filter === "all" || q.lesson_id === state.filter; });
+}
+function poolSize() { return poolQuestions().length; }
+
+/* ============================================================
+   8. quiz
+   ============================================================ */
+function startQuiz(mode, ids) {
+  var pool = poolQuestions();
+  if (!pool.length) { toast("مفيش أسئلة في الدرس ده"); return; }
+  var pick = ids || shuffle(pool).map(function (q) { return q.id; });
+  var n = state.count ? Math.min(state.count, pick.length) : pick.length;
+  state.session = {
+    startedAt: Date.now(), ids: pick.slice(0, n), i: 0, answers: {},
+    mode: mode || "all", lesson: state.filter, done: false
+  };
+  saveSession();
+  go("quiz");
+}
+function saveSession() { write("qz.session.v1", state.session); }
+function qById(id) {
+  for (var i = 0; i < state.questions.length; i++) if (state.questions[i].id === id) return state.questions[i];
+  return null;
+}
+function renderQuiz() {
+  var s = state.session;
+  var q = qById(s.ids[s.i]);
+  if (!q) { finishQuiz(); return; }
+  var a = s.answers[q.id];
+  var pct = Math.round((s.i + (a ? 1 : 0)) / s.ids.length * 100);
+  var html = "";
+  html += '<div class="qhead"><span>سؤال ' + (s.i + 1) + " من " + s.ids.length + "</span><span style='flex:1'></span><span>" + esc(q.lesson) + "</span></div>";
+  html += '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+  html += '<div class="qtext en">' + esc(q.q) + "</div>";
+  html += '<div class="opts">';
+  q.options.forEach(function (o, idx) {
+    if (o === "" || o == null) return;
+    var cls = "opt";
+    if (a) {
+      if (idx === q.answer) cls += " correct";
+      else if (idx === a.pick) cls += " wrong";
+    } else if (a === undefined && false) { }
+    html += '<button class="' + cls + '" data-act="pick" data-i="' + idx + '" ' + (a ? "disabled" : "") + '>' +
+      '<span class="k">' + LK[idx] + '</span><span class="t en">' + esc(o) + "</span></button>";
+  });
+  html += "</div>";
+  html += '<div class="fb ' + (a ? "show " + (a.ok ? "ok" : "no") : "") + '" id="fb">' +
+    (a ? '<b>' + (a.ok ? "إجابة صح ✓" : "إجابة غلط") + "</b>" +
+      (a.ok ? "" : '<div>الصح: <span class="en" style="display:inline">' + LK[q.answer] + " — " + esc(q.options[q.answer]) + "</span></div>") +
+      (q.explanation ? '<div class="ex en">' + esc(q.explanation) + "</div>" : "") : "") + "</div>";
+  html += '<div class="navrow">' +
+    '<button class="btn block" data-act="next" ' + (a ? "" : "disabled") + ">" + (s.i + 1 === s.ids.length ? "شوف النتيجة" : "السؤال اللي بعده") + "</button>" +
+    '<button class="btn ghost" data-act="exit">خروج</button></div>';
+  $("#view").innerHTML = html;
+}
+function pickOption(idx) {
+  var s = state.session, q = qById(s.ids[s.i]);
+  if (!q || s.answers[q.id]) return;
+  var ok = idx === q.answer;
+  s.answers[q.id] = { pick: idx, ok: ok };
+  state.progress[q.id] = ok;
+  saveSession();
+  state.api.saveProgress(q.id, ok).catch(function () {});
+  renderQuiz();
+  var fb = $("#fb");
+  if (fb) fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function nextQuestion() {
+  var s = state.session;
+  if (s.i + 1 >= s.ids.length) return finishQuiz();
+  s.i++; saveSession(); renderQuiz(); window.scrollTo(0, 0);
+}
+function finishQuiz() {
+  state.session.done = true; saveSession(); go("result");
+}
+function renderResult() {
+  var s = state.session;
+  var total = s.ids.length, right = 0, wrong = [], byLesson = {};
+  s.ids.forEach(function (id) {
+    var q = qById(id), a = s.answers[id];
+    if (!q) return;
+    if (!byLesson[q.lesson]) byLesson[q.lesson] = { n: 0, ok: 0 };
+    byLesson[q.lesson].n++;
+    if (a && a.ok) { right++; byLesson[q.lesson].ok++; }
+    else if (a) wrong.push({ q: q, pick: a.pick });
+  });
+  var answered = Object.keys(s.answers).length;
+  var pct = total ? Math.round(right / total * 100) : 0;
+  var html = "";
+  html += '<div class="card"><h2>النتيجة</h2><div class="ring"><div class="score"><span dir="ltr">' + right + " / " + total +
+    '</span><br><small>' + pct + "%</small></div><div class='muted'>" +
+    (pct >= 80 ? "ممتاز، مستواك ثابت." : pct >= 50 ? "كويس، راجع الغلطات وهتلاقي فرق." : "محتاج مراجعة للدرس تاني.") +
+    "</div></div>";
+  html += '<div class="breakdown">';
+  Object.keys(byLesson).forEach(function (k) {
+    var b = byLesson[k], p = b.n ? Math.round(b.ok / b.n * 100) : 0;
+    html += '<div class="bdrow"><span class="nm">' + esc(k) + '</span><span class="bb"><i style="width:' + p + '%"></i></span><span class="vv">' + b.ok + "/" + b.n + "</span></div>";
+  });
+  html += "</div>";
+  html += '<div class="navrow"><button class="btn" data-act="retry">محاولة جديدة</button>' +
+    (wrong.length ? '<button class="btn alt" data-act="retry-wrong">الغلط بس (' + wrong.length + ")</button>" : "") +
+    '<button class="btn ghost" data-act="home">الرئيسية</button></div></div>';
+
+  if (wrong.length) {
+    html += '<div class="card"><h2>الأسئلة اللي غلطت فيها</h2>';
+    wrong.forEach(function (w) {
+      html += '<div class="wrongitem"><div class="qq en">' + esc(w.q.q) + "</div>" +
+        '<div class="aa">إجابتك: <span class="en" style="display:inline">' + LK[w.pick] + " — " + esc(w.q.options[w.pick]) + "</span><br>" +
+        'الصح: <span class="en" style="display:inline">' + LK[w.q.answer] + " — " + esc(w.q.options[w.q.answer]) + "</span></div>" +
+        (w.q.explanation ? '<div class="aa muted en">' + esc(w.q.explanation) + "</div>" : "") + "</div>";
+    });
+    html += "</div>";
+  }
+  if (answered < total) {
+    html += '<div class="banner">جاوبت ' + answered + " من " + total + " سؤال في المحاولة دي.</div>";
+  }
+  $("#view").innerHTML = html;
+}
+
+/* ============================================================
+   9. admin
+   ============================================================ */
+function renderAdmin() {
+  var tabs = [
+    ["list", "الأسئلة"],
+    ["new", "إضافة سؤال"],
+    ["settings", "الإعدادات"],
+    ["guide", "دليل التشغيل"]
+  ];
+  var html = '<div class="qhead" style="margin-top:6px"><span>لوحة الإدارة</span><span style="flex:1"></span><span>' + state.questions.length + " سؤال</span></div>";
+  html += '<div class="tabs">';
+  tabs.forEach(function (t) {
+    html += '<button class="tab" data-act="atab" data-t="' + t[0] + '" aria-selected="' + (state.adminTab === t[0]) + '">' + t[1] + "</button>";
+  });
+  html += "</div>";
+  html += '<div id="adminBody"></div>';
+  $("#view").innerHTML = html;
+  var body = $("#adminBody");
+  if (state.adminTab === "list") body.innerHTML = adminList();
+  else if (state.adminTab === "new") body.innerHTML = adminForm();
+  else if (state.adminTab === "settings") body.innerHTML = adminSettings();
+  else body.innerHTML = adminGuide();
+  if (state.adminTab === "list") {
+    var si = $("#qSearch");
+    if (si) si.addEventListener("input", function () {
+      var v = this.value.toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll(".qrow"), function (r) {
+        r.style.display = (r.dataset.t || "").indexOf(v) >= 0 ? "" : "none";
+      });
+    });
+  }
+  if (state.adminTab === "new") {
+    var lsel = $("#fLesson"), lnew = $("#fLessonNew");
+    if (lsel && lnew) lsel.addEventListener("change", function () {
+      lnew.style.display = this.value === "__new" ? "" : "none";
+    });
+  }
+}
+function adminList() {
+  var html = '<div class="card"><div class="row"><input id="qSearch" type="text" placeholder="دور في الأسئلة..."></div></div>';
+  html += '<div class="card">';
+  if (!state.questions.length) html += '<div class="empty">مفيش أسئلة لسه. ابدأ من «إضافة سؤال»' + (state.backend === "supabase" ? ' أو من «الإعدادات» → استورد الأسئلة التجريبية' : "") + '.</div>';
+  state.questions.forEach(function (q) {
+    html += '<div class="qrow" data-t="' + esc((q.q + " " + q.lesson).toLowerCase()) + '">' +
+      '<div class="meta"><div class="t en">' + esc(q.q) + "</div>" +
+      '<div class="s"><span class="tag">' + esc(q.lesson) + '</span><span class="ans">' + LK[q.answer] + "</span></div></div>" +
+      '<button class="btn sm ghost" data-act="q-edit" data-id="' + esc(q.id) + '">تعديل</button>' +
+      '<button class="btn sm dghost" data-act="q-del" data-id="' + esc(q.id) + '">حذف</button></div>';
+  });
+  html += "</div>";
+  return html;
+}
+function adminForm() {
+  var q = state.editId ? qById(state.editId) : null;
+  var ls = lessons();
+  var html = '<div class="card"><h2>' + (q ? "تعديل سؤال" : "سؤال جديد") + "</h2>";
+  html += '<label class="f">الدرس</label>';
+  html += '<select id="fLesson">';
+  ls.forEach(function (l) { html += '<option value="' + esc(l.id) + '"' + (q && q.lesson_id === l.id ? " selected" : "") + ">" + esc(l.name) + "</option>"; });
+  html += '<option value="__new"' + (!ls.length ? " selected" : "") + ">+ درس جديد</option></select>";
+  html += '<input id="fLessonNew" type="text" placeholder="اسم الدرس الجديد (بالإنجليزي زي باقي الدروس)" style="margin-top:8px;' + (ls.length ? "display:none" : "") + '" value="' + (q ? "" : "") + '">';
+  html += '<label class="f">نص السؤال</label><textarea id="fQ" class="en" placeholder="The corpus callosum is mainly composed of:">' + esc(q ? q.q : "") + "</textarea>";
+  html += '<label class="f">الاختيارات (سيب اللي مش محتاجه فاضي)</label>';
+  for (var i = 0; i < 5; i++) {
+    html += '<div class="optline"><span class="k">' + LK[i] + '</span><input type="text" class="en" id="fOpt' + i + '" value="' + esc(q && q.options[i] ? q.options[i] : "") + '"></div>';
+  }
+  html += '<label class="f">الإجابة الصح</label><select id="fAnswer">';
+  for (var j = 0; j < 5; j++) html += '<option value="' + j + '"' + (q && q.answer === j ? " selected" : "") + ">" + LK[j] + "</option>";
+  html += "</select>";
+  html += '<label class="f">الشرح (اختياري لكن مفيد)</label><textarea id="fExp" class="en" placeholder="Why this answer is correct...">' + esc(q ? q.explanation : "") + "</textarea>";
+  html += '<div class="navrow"><button class="btn block" data-act="save-q">' + (q ? "حفظ التعديل" : "أضف السؤال") + "</button>" +
+    '<button class="btn ghost" data-act="cancel-edit">إلغاء</button></div>';
+  html += '<div class="status" id="qStatus"></div></div>';
+  return html;
+}
+function adminSettings() {
+  var html = '<div class="card"><h2>الوضع الحالي</h2>';
+  html += '<p class="muted" style="margin:0 0 10px">' + (state.backend === "supabase"
+    ? "متصل بقاعدة بيانات Supabase. الأسئلة والتقدم محفوظين على السيرفر."
+    : "وضع التجربة: مفيش قاعدة بيانات. كل حاجة محفوظة على الجهاز ده فقط.") + "</p>";
+  html += "</div>";
+  html += '<div class="card"><h2>ربط قاعدة البيانات</h2>' +
+    '<p class="muted" style="margin:0 0 4px">من مشروع Supabase: Settings → API. القيمتين دول عامّين ومش سر، الحماية بتيجي من قواعد الصلاحيات.</p>' +
+    '<label class="f">Project URL</label><input id="sUrl" type="text" dir="ltr" placeholder="https://xxxx.supabase.co" value="' + esc(state.cfg.supabaseUrl) + '">' +
+    '<label class="f">anon public key</label><textarea id="sKey" dir="ltr" placeholder="eyJhbGciOi...">' + esc(state.cfg.supabaseAnonKey) + "</textarea>" +
+    '<label class="f">اسم الموقع</label><input id="sTitle" type="text" value="' + esc(state.cfg.siteTitle) + '">' +
+    '<div class="navrow"><button class="btn" data-act="cfg-save">حفظ</button>' +
+    '<button class="btn alt" data-act="export">نزّل نسخة الموقع مضبوطة</button></div>' +
+    '<p class="muted" style="margin:10px 0 0">بعد الحفظ، نزّل النسخة المضبوطة وارفعها مكان index.html على الاستضافة، عشان كل الطلبة تشوف نفس القاعدة.</p>' +
+    '<div class="status" id="cfgStatus"></div></div>';
+  html += '<div class="card"><h2>أدوات</h2><div class="row">' +
+    '<button class="btn ghost" data-act="refresh">تحديث الأسئلة من السيرفر</button>' +
+    '<button class="btn ghost" data-act="export-json">نزّل الأسئلة JSON</button>' +
+    (state.backend === "supabase" ? '<button class="btn ghost" data-act="seed-import">استورد الأسئلة التجريبية</button>' : "") + '</div>' +
+    '<p class="muted" style="margin:10px 0 0">حسابك: ' + esc(state.user.email || "-") + (state.user.is_admin ? " (أدمن)" : " (مش أدمن)") + "</p></div>";
+  return html;
+}
+function adminGuide() {
+  var tpl = document.getElementById("guideTpl");
+  return '<div class="card guide" id="guideBody">' + (tpl ? tpl.innerHTML : "") + "</div>";
+}
+
+function saveQuestion() {
+  var ls = $("#fLesson").value;
+  var lessonName = ls === "__new" ? ($("#fLessonNew").value || "").trim() : (lessonById(ls) || {}).name;
+  if (!lessonName) { toast("اكتب اسم الدرس"); return; }
+  var qText = $("#fQ").value.trim();
+  if (!qText) { toast("اكتب نص السؤال"); return; }
+  var opts = [], map = {};
+  for (var i = 0; i < 5; i++) { var v = $("#fOpt" + i).value.trim(); if (v) { map[i] = opts.length; opts.push(v); } }
+  if (opts.length < 2) { toast("لازم اختيارين على الأقل"); return; }
+  var ansRaw = Number($("#fAnswer").value);
+  var ans = map[ansRaw];
+  if (ans === undefined) { toast("الإجابة الصح لازم تكون اختيار مكتوب"); return; }
+  var existing = state.editId ? qById(state.editId) : null;
+  var obj = {
+    id: existing ? existing.id : undefined,
+    lesson_id: ls === "__new" ? slug(lessonName) : ls,
+    lesson: lessonName, q: qText, options: opts, answer: ans,
+    explanation: $("#fExp").value.trim(),
+    position: existing ? existing.position : (state.questions.length + 1)
+  };
+  var btn = $('[data-act="save-q"]'); busyBtn(btn, true, "بيحفظ...");
+  var p = existing ? state.api.updateQuestion(obj) : state.api.createQuestion(obj);
+  p.then(function () {
+    toast(existing ? "تم تعديل السؤال" : "تمت إضافة السؤال");
+    state.editId = null; state.adminTab = "list";
+    return refreshQuestions();
+  }).then(function () { renderAdmin(); })
+    .catch(function (e) { busyBtn(btn, false); toast("مشكلة: " + e.message); });
+}
+function lessonById(id) {
+  for (var i = 0; i < state.questions.length; i++) if (state.questions[i].lesson_id === id) return { name: state.questions[i].lesson };
+  return null;
+}
+function deleteQuestion(id) {
+  if (!confirm("تحذف السؤال ده نهائي؟")) return;
+  state.api.deleteQuestion(id).then(function () {
+    toast("اتحذف");
+    return refreshQuestions();
+  }).then(function () { renderAdmin(); }).catch(function (e) { toast("مشكلة: " + e.message); });
+}
+async function exportConfigured() {
+  try {
+    var res = await fetch(location.href.split("#")[0], { cache: "no-store" });
+    var html = await res.text();
+    var cfg = { supabaseUrl: state.cfg.supabaseUrl, supabaseAnonKey: state.cfg.supabaseAnonKey, siteTitle: state.cfg.siteTitle };
+    var js = "/*CONFIG_START*/window.QZ_CONFIG=" + JSON.stringify(cfg) + ";/*CONFIG_END*/";
+    if (html.indexOf("/*CONFIG_START*/") < 0) throw new Error("مش لاقي مكان الإعدادات في الملف");
+    var out = html.replace(/\/\*CONFIG_START\*\/[\s\S]*?\/\*CONFIG_END\*\//, function () { return js; });
+    download("index.html", out, "text/html;charset=utf-8");
+    toast("الملف نزل. ارفعه مكان index.html");
+  } catch (e) {
+    toast("نزّل الملف من اللينك المنشور، مش من الجهاز");
+  }
+}
+
+/* ============================================================
+   10. events
+   ============================================================ */
+var handlers = {
+  theme: function () {
+    var cur = read("qz.theme", "auto");
+    var next = cur === "auto" ? "dark" : cur === "dark" ? "light" : "auto";
+    applyTheme(next); toast(next === "auto" ? "تلقائي" : next === "dark" ? "ليلي" : "نهاري");
+  },
+  "nav-home": function () { go("home"); },
+  "nav-admin": function () { state.adminTab = "list"; go("admin"); },
+  "auth-tab": function (b) { authMode = b.dataset.m; renderAuth(); },
+  "do-local": function (b) {
+    var n = val("#aName") || "طالب";
+    state.api.signUp(n, "", "").then(function (u) { state.user = u; return refreshProgress(); }).then(function () { render(); });
+  },
+  "do-login": function (b) {
+    var e = val("#aEmail"), p = val("#aPass");
+    if (!e || !p) return authErr("اكتب الإيميل وكلمة السر");
+    busyBtn(b, true);
+    state.api.signIn(e, p).then(function (u) {
+      state.user = u; return refreshProgress();
+    }).then(function () { render(); })
+      .catch(function (err) { busyBtn(b, false); authErr(err.message || "مش قادر أسجل دخول"); });
+  },
+  "do-signup": function (b) {
+    var n = val("#aName"), e = val("#aEmail"), p = val("#aPass");
+    if (!n) return authErr("اكتب اسمك");
+    if (!e || e.indexOf("@") < 0) return authErr("اكتب إيميل صحيح");
+    if (p.length < 6) return authErr("كلمة السر 6 حروف على الأقل");
+    busyBtn(b, true);
+    state.api.signUp(n, e, p).then(function (u) {
+      state.user = u; return refreshProgress();
+    }).then(function () { render(); })
+      .catch(function (err) {
+        busyBtn(b, false);
+        if (err.code === "CONFIRM") { authOk("اتعمل الحساب. افتح إيميلك ودوس على لينك التأكيد، وبعدها سجل دخول من هنا."); return; }
+        authErr(err.message || "مش قادر أعمل الحساب");
+      });
+  },
+  logout: function () {
+    state.api.signOut().then(function () {
+      state.user = null; state.session = null; del("qz.session.v1");
+      state.progress = {}; render();
+    });
+  },
+  lesson: function (b) { state.filter = b.dataset.id; renderHome(); },
+  count: function (b) { state.count = Number(b.dataset.n); write("qz.count", state.count); renderHome(); },
+  start: function () { startQuiz("all"); },
+  resume: function () { go("quiz"); },
+  pick: function (b) { pickOption(Number(b.dataset.i)); },
+  next: function () { nextQuestion(); },
+  exit: function () {
+    if (confirm("تسيب المحاولة وتخرج؟ تقدمك في الأسئلة اللي حليتها محفوظ.")) {
+      state.session = null; del("qz.session.v1"); go("home");
+    }
+  },
+  retry: function () { state.session = null; del("qz.session.v1"); startQuiz("all"); },
+  "retry-wrong": function () {
+    var s = state.session, wrong = [];
+    s.ids.forEach(function (id) { if (!s.answers[id] || !s.answers[id].ok) wrong.push(id); });
+    state.session = null; del("qz.session.v1");
+    var old = state.count; state.count = 0;
+    startQuiz("wrong", wrong);
+    state.count = old;
+  },
+  home: function () { state.session = null; del("qz.session.v1"); go("home"); },
+  atab: function (b) { state.adminTab = b.dataset.t; state.editId = null; renderAdmin(); },
+  "q-edit": function (b) { state.editId = b.dataset.id; state.adminTab = "new"; renderAdmin(); },
+  "q-del": function (b) { deleteQuestion(b.dataset.id); },
+  "save-q": function () { saveQuestion(); },
+  "cancel-edit": function () { state.editId = null; state.adminTab = "list"; renderAdmin(); },
+  "cfg-save": function () {
+    var url = val("#sUrl"), key = val("#sKey"), title = val("#sTitle") || "بنك أسئلة CNS";
+    write("qz.cfg.override", { supabaseUrl: url, supabaseAnonKey: key, siteTitle: title });
+    state.cfg.supabaseUrl = url; state.cfg.supabaseAnonKey = key; state.cfg.siteTitle = title;
+    document.title = title; $("#brandTitle").textContent = title;
+    var s = $("#cfgStatus");
+    s.className = "status show ok";
+    s.textContent = url && key ? "اتحفظ. اقفل الصفحة وافتحها تاني عشان يتصل بقاعدة البيانات." : "اتحفظ (من غير قاعدة بيانات: وضع تجربة).";
+  },
+  export: function () { exportConfigured(); },
+  "export-json": function () {
+    download("questions.json", JSON.stringify({ version: 1, questions: state.questions }, null, 2), "application/json");
+  },
+  refresh: function () {
+    refreshQuestions().then(refreshProgress).then(function () { toast("اتحدث"); renderAdmin(); })
+      .catch(function (e) { toast("مشكلة: " + e.message); });
+  },
+  "copy-sql": function (b) {
+    var box = b.closest(".sqlbox"), pre = box ? box.querySelector("pre") : null;
+    if (!pre) return;
+    var sql = pre.textContent;
+    var done = function () { toast("اتنسخ"); };
+    var fail = function () { toast("حدد النص وانسخه يدوي"); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(sql).then(done, fail);
+    else fail();
+  },
+  "seed-import": function (b) {
+    if (!confirm("هنزّل الـ17 سؤال التجريبي على قاعدة البيانات. نكمل؟")) return;
+    busyBtn(b, true, "بيستورد...");
+    var list = SEED.questions.slice(), i = 0;
+    var step = function () {
+      if (i >= list.length) return Promise.resolve();
+      var q = list[i++];
+      return state.api.createQuestion({
+        lesson_id: q.lesson_id, lesson: q.lesson, q: q.q, options: q.options,
+        answer: q.answer, explanation: q.explanation, position: q.position
+      }).then(step);
+    };
+    step().then(function () { return refreshQuestions(); })
+      .then(function () { toast("اتضافت"); renderAdmin(); })
+      .catch(function (e) { busyBtn(b, false); toast("مشكلة: " + e.message); });
+  }
+};
+
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("[data-act]");
+  if (!t) return;
+  var fn = handlers[t.dataset.act];
+  if (!fn) return;
+  e.preventDefault();
+  fn(t, e);
+});
+document.addEventListener("keydown", function (e) {
+  if (state.view !== "quiz" || !state.session) return;
+  if (e.key >= "1" && e.key <= "5") {
+    var idx = Number(e.key) - 1, b = document.querySelector('[data-act="pick"][data-i="' + idx + '"]');
+    if (b && !b.disabled) b.click();
+  } else if (e.key === "Enter") {
+    var n = document.querySelector('[data-act="next"]');
+    if (n && !n.disabled) n.click();
+  }
+});
+window.addEventListener("hashchange", function () {
+  var h = (location.hash || "#/").replace(/^#\/?/, "");
+  if (h === "quiz" && (!state.session || state.session.done)) { location.hash = "#/"; return; }
+  if (h === "result" && (!state.session || !state.session.done)) { location.hash = "#/"; return; }
+  if (h === "admin" && !state.user) { location.hash = "#/"; return; }
+  route();
+});
+if (window.matchMedia) {
+  try {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+      if (read("qz.theme", "auto") === "auto") applyTheme("auto");
+    });
+  } catch (e) {}
+}
+
+boot();
+window.QZ = { state: state, boot: boot };
+})();
+
+</script>
+</body>
+</html>
